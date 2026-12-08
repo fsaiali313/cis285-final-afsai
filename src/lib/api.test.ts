@@ -274,13 +274,13 @@ describe('updateExpense', () => {
     }) as ExpenseFormValues
 
   async function linkUpdate(values: ExpenseFormValues) {
-    jest
-      .mocked(prisma.$transaction)
-      .mockImplementation((async (callback: (tx: unknown) => unknown) =>
-        callback({
-          ...prisma,
-          $queryRaw: jest.fn().mockResolvedValue([{ closedAt: null }]),
-        })) as never)
+    jest.mocked(prisma.$transaction).mockImplementation((async (
+      callback: (tx: unknown) => unknown,
+    ) =>
+      callback({
+        ...prisma,
+        $queryRaw: jest.fn().mockResolvedValue([{ closedAt: null }]),
+      })) as never)
     jest.mocked(prisma.group.findUnique).mockResolvedValue({
       id: 'group-1',
       participants: [{ id: 'participant-1' }],
