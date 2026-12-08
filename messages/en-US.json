@@ -181,6 +181,20 @@
       "description": "It may already have been restored, or its deletion date has passed. Reload the page to see its current state."
     }
   },
+  "GroupClosure": {
+    "closed": "Closed",
+    "closedDescription": "Expense changes are paused. Saved expenses are still available.",
+    "close": "Close group",
+    "reopen": "Reopen group",
+    "closeTitle": "Close this group?",
+    "reopenTitle": "Reopen this group?",
+    "closeDescription": "Anyone with the group link can still view expenses. Adding, editing, and deleting expenses will be paused until the group is reopened.",
+    "reopenDescription": "Anyone with the group link will be able to add, edit, and delete expenses again. Pending recurring expenses can resume.",
+    "cancel": "Cancel",
+    "stateError": "Could not change the group’s status. Try again.",
+    "expenseError": "This group is closed. Reopen it before changing expenses.",
+    "savedAttachments": "Saved attachments"
+  },
   "ExpenseForm": {
     "Income": {
       "create": "Create income",
@@ -311,6 +325,10 @@
     "reimbursement": "Reimbursement"
   },
   "ExpenseDocumentsInput": {
+    "document": "Document",
+    "viewDocument": "View document {number}",
+    "deleteDocument": "Delete document",
+    "closeDocument": "Close",
     "TooBigToast": {
       "title": "The file is too big",
       "description": "The maximum file size you can upload is {maxSize}. Yours is {size}."

@@ -1,0 +1,43 @@
+@startuml
+title Existing Spliit architecture
+left to right direction
+actor "Browser user" as User
+package "Browser" {
+  component "React client components and shared UI\nExpenseForm, CreateExpenseForm, GroupLayoutClient" as UI
+  component "tRPC React Query client\nsrc/trpc/client.tsx" as Client
+}
+package "Next.js server" {
+  component "App Router pages and layouts\nsrc/app" as Pages
+  component "CSV and JSON export routes" as Exports
+  component "tRPC route handler\n/api/trpc/[trpc]" as Endpoint
+  component "App router\ngroups, categories" as App
+  component "Group subrouters\nexpenses, balances, stats, activities" as GroupRoutes
+  component "Data access and domain operations\nsrc/lib/api.ts" as API
+  component "Prisma Client and PrismaPg adapter\nsrc/lib/prisma.ts" as Prisma
+}
+package "Shared modules" {
+  component "Zod form schemas\nsrc/lib/schemas.ts" as Schemas
+  component "Calculations\nbalances, shares, recurrence" as Logic
+}
+database PostgreSQL as DB
+User --> UI : navigate and submit
+User --> Pages : page navigation
+User --> Exports : download CSV or JSON
+Pages --> UI : render and hydrate
+UI --> Client : queries and mutations
+Client --> Endpoint : HTTP batch
+Endpoint --> App : dispatch
+App --> GroupRoutes : compose
+UI ..> Schemas : form validation
+App --> Schemas : input validation
+GroupRoutes --> Schemas : expense input validation
+App --> API : group and category operations
+GroupRoutes --> API : expense and group data
+GroupRoutes --> Logic : calculate results
+Pages --> API : cached group metadata
+UI ..> Logic : split preview
+API --> Logic : recurrence dates
+API --> Prisma : queries and writes
+Exports --> Prisma : read group and expenses
+Prisma --> DB : PostgreSQL driver
+@enduml

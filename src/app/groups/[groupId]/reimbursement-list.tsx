@@ -5,6 +5,7 @@ import { Currency } from '@/lib/currency'
 import { formatCurrency } from '@/lib/utils'
 import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
+import { useCurrentGroup } from './current-group-context'
 
 type Props = {
   reimbursements: Reimbursement[]
@@ -19,6 +20,7 @@ export function ReimbursementList({
   currency,
   groupId,
 }: Props) {
+  const { group } = useCurrentGroup()
   const locale = useLocale()
   const t = useTranslations('Balances.Reimbursements')
   if (reimbursements.length === 0) {
@@ -44,13 +46,15 @@ export function ReimbursementList({
                 strong: (chunks) => <strong>{chunks}</strong>,
               })}
             </div>
-            <Button variant="link" asChild className="-mx-4 -my-3">
-              <Link
-                href={`/groups/${groupId}/expenses/create?reimbursement=yes&from=${reimbursement.from}&to=${reimbursement.to}&amount=${reimbursement.amount}`}
-              >
-                {t('markAsPaid')}
-              </Link>
-            </Button>
+            {group && !group.closedAt && (
+              <Button variant="link" asChild className="-mx-4 -my-3">
+                <Link
+                  href={`/groups/${groupId}/expenses/create?reimbursement=yes&from=${reimbursement.from}&to=${reimbursement.to}&amount=${reimbursement.amount}`}
+                >
+                  {t('markAsPaid')}
+                </Link>
+              </Button>
+            )}
           </div>
           <div>{formatCurrency(currency, reimbursement.amount, locale)}</div>
         </div>

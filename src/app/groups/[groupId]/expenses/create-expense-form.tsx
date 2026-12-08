@@ -6,6 +6,7 @@ import { trpc } from '@/trpc/client'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { ExpenseForm } from './expense-form'
+import { useClosedExpenseError } from './use-closed-expense-error'
 
 export function CreateExpenseForm({
   groupId,
@@ -20,6 +21,7 @@ export function CreateExpenseForm({
   const { data: categoriesData } = trpc.categories.list.useQuery()
   const categories = categoriesData?.categories
 
+  const handleClosedError = useClosedExpenseError(groupId)
   const { mutateAsync: createExpenseMutateAsync } =
     trpc.groups.expenses.create.useMutation()
 
@@ -52,7 +54,8 @@ export function CreateExpenseForm({
           // been lost; retrying with the same id would then collide with it
           // rather than create anything.
           setExpenseId(randomId())
-          throw error
+          handleClosedError(error)
+          return
         }
         utils.groups.expenses.invalidate()
         utils.groups.stats.invalidate()

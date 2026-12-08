@@ -1,0 +1,73 @@
+@startuml
+title Proposed close, reject expense mutation, and reopen
+actor User
+participant "React group UI" as UI
+participant "tRPC procedures" as RPC
+participant "Group and expense logic\nsrc/lib/api.ts" as Logic
+participant "Prisma Client" as Prisma
+database PostgreSQL as DB
+
+== Close ==
+User -> UI : Confirm Close group
+UI -> RPC : groups.close({ groupId })
+RPC -> RPC : Validate Zod input
+RPC -> Logic : Close group
+Logic -> Prisma : Transaction, lock Group row and set closedAt
+Prisma -> DB : SELECT FOR UPDATE, UPDATE, COMMIT
+DB --> Prisma : Committed closedAt
+Prisma --> Logic : Group state
+Logic --> RPC : groupId and closedAt
+RPC --> UI : groupId and closedAt
+UI -> UI : Update and invalidate group query
+UI --> User : Show Closed banner and Reopen group
+
+== Reject a valid expense request from a stale client ==
+User -> UI : Submit create, update, or delete
+UI -> RPC : groups.expenses.create / update / delete
+RPC -> RPC : Validate existing Zod input
+RPC -> Logic : Attempt expense write
+Logic -> Prisma : Transaction, lock and read target Group
+Prisma -> DB : SELECT FOR UPDATE
+DB --> Prisma : closedAt is set
+Prisma --> Logic : Current Group state
+Logic -> Prisma : Abort before any expense or activity write
+Prisma -> DB : ROLLBACK
+Logic --> RPC : PRECONDITION_FAILED
+RPC --> UI : Group is closed
+UI -> UI : Refresh group query
+UI --> User : Show Closed banner and error
+
+== Read expenses while closed ==
+User -> UI : Open Expenses
+UI -> RPC : groups.expenses.list
+RPC -> Logic : getGroupExpenses
+Logic -> Prisma : Process due links for open groups, then read saved expenses
+note over Logic, Prisma
+  Skip closed-group candidates. If status changed after selection,
+  lock the Group row and skip that occurrence before any writes.
+end note
+Prisma -> DB : Read saved expenses for requested group
+DB --> Prisma : Existing expense records
+Prisma --> Logic : Existing expenses
+Logic --> RPC : Existing expenses
+RPC --> UI : Existing expenses
+UI --> User : Show existing expenses with Closed banner
+
+== Reopen ==
+User -> UI : Confirm Reopen group
+UI -> RPC : groups.reopen({ groupId })
+RPC -> RPC : Validate Zod input
+RPC -> Logic : Reopen group
+Logic -> Prisma : Transaction, lock Group row and clear closedAt
+Prisma -> DB : SELECT FOR UPDATE, UPDATE, COMMIT
+DB --> Prisma : Committed open state
+Prisma --> Logic : Group state
+Logic --> RPC : groupId and closedAt = null
+RPC --> UI : groupId and closedAt = null
+UI -> UI : Update and invalidate group query
+UI -> UI : Invalidate expense, balance, and stats queries
+UI --> User : Remove banner and enable expense controls
+note over RPC, Prisma
+  The next recurrence-triggering read may process still-due links.
+end note
+@enduml

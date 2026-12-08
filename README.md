@@ -1,4 +1,18 @@
-# CIS 285 Final Project Starter (Spliit)
+# CIS 285 Final Project
+
+- **Student** — Ali Fsai
+- **Uniqname** — afsai
+- **Feature** — F1 — Close a group
+- **Pull request** — [#1](https://github.com/fsaiali313/cis285-final-afsai/pull/1)
+
+1. On GitHub, select the `main` branch, then choose **Code → Codespaces → Create codespace on main** to start a fresh Codespace. Wait for setup to finish. It installs dependencies, applies migrations, and seeds the demo group automatically.
+2. Open the **Ports** tab and select **Open in Browser** for port **3000**. Append `/groups/final-demo` to the forwarded URL. The demo starts with three participants and four expenses.
+3. Choose **Close group** and confirm. Look for the **Closed** banner and **Reopen group** button. Open an existing expense to view its read-only details, then visit **Balances**, **Information**, **Stats**, **Activity**, and **Settings** while the group is closed.
+4. Choose **Reopen group** and confirm. Create a temporary $30 expense, edit it to $45, then delete it. To demonstrate the server rejection while closed, use the direct POST command in the [AI log](AI_LOG.md#manual-testing-and-troubleshooting).
+
+See the [feature plan and test results](docs/final/feature-plan.md). The original [Spliit project](https://github.com/spliit-app/spliit) is by Sebastien Castiel and contributors and is distributed under the [MIT License](LICENSE).
+
+## CIS 285 Final Project Starter (Spliit)
 
 This repository is the **starter template** for the CIS 285 Software Engineering Tools final project at the University of Michigan–Dearborn. It contains [Spliit](https://github.com/spliit-app/spliit) (MIT License, by Sebastien Castiel and contributors), copied from upstream commit [`f293974`](https://github.com/spliit-app/spliit/commit/f293974bb3f0da063c1ced76a4abeb48eddee1e3) (Nov 12, 2026), plus a dev container set up for GitHub Codespaces.
 
