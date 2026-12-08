@@ -3,7 +3,7 @@
 - **Student** — Ali Fsai
 - **Uniqname** — afsai
 - **Feature** — F1 — Close a group
-- **Pull request** — Link pending
+- **Pull request** — [#1](https://github.com/fsaiali313/cis285-final-afsai/pull/1)
 
 1. On GitHub, select the `main` branch, then choose **Code → Codespaces → Create codespace on main** to start a fresh Codespace. Wait for setup to finish. It installs dependencies, applies migrations, and seeds the demo group automatically.
 2. Open the **Ports** tab and select **Open in Browser** for port **3000**. Append `/groups/final-demo` to the forwarded URL. The demo starts with three participants and four expenses.
