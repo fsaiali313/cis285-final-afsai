@@ -170,7 +170,7 @@ Codex reviewed all five planning files against the user-supplied CIS 285 F1 requ
 - The manual run loaded `/groups/final-demo` with three participants and four expenses. Closing the group showed the **Closed** banner and **Reopen group** button, hid expense creation controls, and kept saved expense details accessible in read-only mode. Balances, Information, Stats, Activity, and Settings loaded while closed.
 - A direct POST to `localhost:3001/api/trpc/groups.expenses.create` while `final-demo` was closed returned **HTTP 412**, tRPC code `PRECONDITION_FAILED`, and the message “This group is closed. Reopen it before changing expenses or removing participants.”
 - Reopening restored the normal expense controls. The manual run created a temporary $30 expense, edited it to $45, and deleted it.
-- The final local connectivity check reached the demo on port 3001 with HTTP 200. Local port 3000 refused the connection. For the grading walkthrough, check the Codespace creation log and the dev server's listening port before opening the forwarded port in the **Ports** tab. If port 3000 shows a 502 after the server starts listening there, stop forwarding it and forward it again. Browser forwarding on port 3000 and a fresh Codespace run on `main` are still pending.
+- The final local connectivity check reached the demo on port 3001 with HTTP 200. Local port 3000 refused the connection. For the grading walkthrough, check the Codespace creation log and the dev server's listening port before opening the forwarded port in the **Ports** tab. If port 3000 shows a 502 after the server starts listening there, stop forwarding it and forward it again. These remaining checks were subsequently completed successfully.
 - Currency display was checked in code. Closed expense details format the saved amount and each share using the group's current currency and the viewer's locale. A saved original amount uses its original currency, and a saved conversion rate is displayed when present. A change to group currency settings affects formatting of the saved minor-unit values.
 - The final reruns of `npm test` and `npm run check-types` both exited 0. Jest passed 534 tests in 44 suites, including all 510 baseline tests, with zero snapshots. All three PlantUML diagrams rendered successfully in the prior verification.
 
@@ -206,3 +206,15 @@ The recorded response fields were HTTP status `412`, `error.json.data.code = PRE
 During final documentation, rerunning the command against the already-closed demo reproduced HTTP 412 with the same code and message. The response parser needed to account for HTTP's CRLF header endings. The Codespace script's seed detection condition also ran locally with `pipefail` enabled. npm printed a log notice during script listing, but the condition selected the seed and the seed exited successfully with three participants, four expenses, and the existing closed state.
 
 The final review matched the recorded assignment requirements to the nullable migration, validated close and reopen mutations, transaction guards, read-only UI, Jest coverage, seed, and submission documentation. The existing migrations, `.devcontainer/`, and `LICENSE` matched Git. The new closure migration was the only addition under `prisma/migrations/`.
+
+
+## Final CI and fresh Codespace verification
+
+- GitHub CI initially failed Prettier formatting in src/lib/api.test.ts.
+- Fixed formatting and reran all 534 tests successfully.
+- GitHub CI passed and pull request #1 was merged into main.
+- Created a fresh Codespace on main on December 8, 2026.
+- The readiness endpoint returned HTTP 200 and PostgreSQL was healthy.
+- Port 3000 initially returned HTTP 502 in the browser. Resetting port forwarding resolved the issue.
+- The final-demo group loaded with three participants and four expenses without manual seeding.
+- Closing and reopening the group worked successfully.
