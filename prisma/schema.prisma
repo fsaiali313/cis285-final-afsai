@@ -24,6 +24,7 @@ model Group {
   activities   Activity[]
   createdAt    DateTime      @default(now())
   deleteAt     DateTime?
+  closedAt     DateTime?
 }
 
 model Participant {

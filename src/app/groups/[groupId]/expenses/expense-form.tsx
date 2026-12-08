@@ -74,6 +74,7 @@ import { match } from 'ts-pattern'
 import { DeletePopup } from '../../../../components/delete-popup'
 import { extractCategoryFromTitle } from '../../../../components/expense-form-actions'
 import { Textarea } from '../../../../components/ui/textarea'
+import { ReadOnlyExpense } from './read-only-expense'
 
 /**
  * Keeps only what can be part of a number in the typed value. Given a
@@ -169,7 +170,17 @@ async function persistDefaultSplittingOptions(
   }
 }
 
-export function ExpenseForm({
+export function ExpenseForm(props: Parameters<typeof EditableExpenseForm>[0]) {
+  if (props.group.closedAt) {
+    return props.expense ? (
+      <ReadOnlyExpense group={props.group} expense={props.expense} />
+    ) : null
+  }
+
+  return <EditableExpenseForm {...props} />
+}
+
+function EditableExpenseForm({
   group,
   categories,
   expense,
